@@ -23,6 +23,12 @@ export const coHostShows: PodcastAppearance[] = [
 // can be added anywhere in this array as long as it carries a `date`.
 export const guestAppearances: PodcastAppearance[] = [
   {
+    showName: 'Mutton, Mead & Music',
+    episode: '163rd Edition - ChadF / MSP2.0',
+    url: 'https://pod.link/aHR0cHM6Ly9tbW11c2ljLnNob3cvcG9kY2FzdC9mZWVkLnhtbA/episode/M2RhNjEzYzAtMDM2NS00OThiLThlODAtYTk0MmEwMmFjZWM3',
+    date: '2026-11-13',
+  },
+  {
     showName: 'Homegrown Hits',
     episode: 'Episode 156',
     url: 'https://pod.link/aHR0cHM6Ly9mZWVkLmhvbWVncm93bmhpdHMueHl6L2ZlZWQueG1s/episode/MjczNDRjODItZThjZS00MDIyLWFlYTMtN2I2ZTk2YjBlMzZj',
