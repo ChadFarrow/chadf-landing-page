@@ -4,6 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Personal landing page for ChadF. Next.js 16.4.6 (App Router, Turbopack), React 19.3.1,
 TypeScript, plain CSS. No Tailwind. Deployed on Vercel; pushing to `main` deploys.
+Vercel builds only `main` (`vercel.json` `git.deploymentEnabled`; Chad, 2026-12-13: Vercel only
+hosts, tests run here). A PR gets no preview; `.github/workflows/build.yml` runs `npm run build` on
+each PR. One branch's preview: add `"<branch>": true` on that branch only. Undo: delete `vercel.json`.
 
 ## Commands
 
