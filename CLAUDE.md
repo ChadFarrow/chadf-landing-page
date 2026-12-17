@@ -59,8 +59,9 @@ and the pod.link URLs (pod.link refuses automated fetches).
 
 - **A change to a public page, a link form or the site's purpose updates the route in the same
   PR.** Run `npm run build && npm run check:llms`.
-- An app's or show's own llms.txt goes in its `llmsTxt` field. Set it only when the URL answers
-  200. PC 2.0 Wiki has none yet (404 on 2026-12-17): add its `llmsTxt` when it does.
+- An app's or show's own llms.txt goes in its `llmsTxt` field, and an app's llms-full.txt in
+  `llmsFullTxt` (the route shows it only next to an `llmsTxt`). Set each only when the URL
+  answers 200. PC 2.0 Wiki has both (200 on 2026-12-17).
 - No private repo URL, email address or admin route in the file. A private repo's `github`
   link answers 404 to the public: leave it out of `data/` too.
 

@@ -11,6 +11,8 @@ export interface Project {
   badge?: BadgeType;
   /** The app's own guide for AI assistants. Set it only when the URL answers 200. /llms.txt links it. */
   llmsTxt?: string;
+  /** The app's llms-full.txt (all its text in one file), if it has one. Set it only when the URL answers 200. */
+  llmsFullTxt?: string;
 }
 
 export interface ProjectSection {
@@ -154,6 +156,8 @@ export const projectSections: ProjectSection[] = [
         description: 'Public reference for Podcasting 2.0: the namespace, the payments, and the plumbing underneath. Built note by note from an Obsidian vault.',
         url: 'https://pc20-wiki.vercel.app',
         github: 'https://github.com/ChadFarrow/pc20-wiki',
+        llmsTxt: 'https://pc20-wiki.vercel.app/llms.txt',
+        llmsFullTxt: 'https://pc20-wiki.vercel.app/llms-full.txt',
         icon: '📚',
         badge: 'reference',
       },
