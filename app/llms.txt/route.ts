@@ -41,7 +41,7 @@ function buildLlmsTxt(): string {
   return [
     `# ${siteName}`,
     '',
-    `> ${siteName} is ${siteDescription.charAt(0).toLowerCase()}${siteDescription.slice(1)} ${siteName} co-hosts ${coHosts}.`,
+    `> ${siteName}: ${siteDescription} ${siteName} co-hosts ${coHosts}.`,
     '',
     `This is the guide for AI assistants to ${siteUrl}, a one-page personal landing page. The build makes this file from the same data as the page. The page has no sign-in, no API and no payments: it links to the apps, the shows and the profiles below. To act in an app, read that app's own llms.txt first when the list names one.`,
     '',
