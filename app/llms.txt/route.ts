@@ -1,6 +1,7 @@
 // /llms.txt: the site's guide for AI assistants (llmstxt.org format).
 // The build prerenders it from the same data as the page, so it cannot drift from the page.
-// An app's own llms.txt is linked through its `llmsTxt` field in data/.
+// An app's own llms.txt is linked through its `llmsTxt` field in data/, and its llms-full.txt
+// through `llmsFullTxt`.
 import { siteDescription, siteName, siteUrl, profileLinks } from '@/data/site';
 import { projectSections, type Project } from '@/data/projects';
 import { coHostShows, guestAppearances, type PodcastAppearance } from '@/data/podcasts';
@@ -11,12 +12,14 @@ export const dynamic = 'force-static';
 // rather than state their "real-time" text as a current fact.
 const LEFT_OUT_BADGES = new Set<Project['badge']>(['bot', 'bridge']);
 
-function guideLink(llmsTxt?: string): string {
-  return llmsTxt ? ` Guide for AI assistants: [llms.txt](${llmsTxt})` : '';
+function guideLink(llmsTxt?: string, llmsFullTxt?: string): string {
+  if (!llmsTxt) return '';
+  const full = llmsFullTxt ? `; all its text in one file: [llms-full.txt](${llmsFullTxt})` : '';
+  return ` Guide for AI assistants: [llms.txt](${llmsTxt})${full}`;
 }
 
 function projectLine(p: Project): string {
-  return `- [${p.name}](${p.url}): ${p.description}${guideLink(p.llmsTxt)}`;
+  return `- [${p.name}](${p.url}): ${p.description}${guideLink(p.llmsTxt, p.llmsFullTxt)}`;
 }
 
 function showLine(s: PodcastAppearance): string {
