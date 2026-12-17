@@ -1,8 +1,10 @@
+import { profileLinks } from '@/data/site';
+
 export default function SocialLinks() {
   return (
     <nav className="links">
       <a
-        href="https://github.com/ChadFarrow"
+        href={profileLinks.github}
         target="_blank"
         rel="noopener noreferrer"
         className="link-btn"
@@ -13,7 +15,7 @@ export default function SocialLinks() {
         GitHub
       </a>
       <a
-        href="https://primal.net/p/npub177fz5zkm87jdmf0we2nz7mm7uc2e7l64uzqrv6rvdrsg8qkrg7yqx0aaq7"
+        href={profileLinks.nostr}
         target="_blank"
         rel="noopener noreferrer"
         className="link-btn"
@@ -24,7 +26,7 @@ export default function SocialLinks() {
         Nostr
       </a>
       <a
-        href="https://podcastindex.social/@ChadF"
+        href={profileLinks.mastodon}
         target="_blank"
         rel="me noopener noreferrer"
         className="link-btn"

@@ -9,6 +9,8 @@ export interface Project {
   icon: string;
   image?: string;
   badge?: BadgeType;
+  /** The app's own guide for AI assistants. Set it only when the URL answers 200. /llms.txt links it. */
+  llmsTxt?: string;
 }
 
 export interface ProjectSection {
@@ -24,6 +26,7 @@ export const projectSections: ProjectSection[] = [
         name: 'StableKraft',
         description: 'Music discovery & streaming from podcast feeds with V4V Lightning payments, Nostr auth, and curated playlists.',
         url: 'https://stablekraft.app',
+        llmsTxt: 'https://stablekraft.app/llms.txt',
         github: 'https://github.com/ChadFarrow/stablekraft-app',
         zapstore: 'https://zapstore.dev/apps/app.stablekraft',
         icon: '🎵',
@@ -43,6 +46,7 @@ export const projectSections: ProjectSection[] = [
         name: 'MSP 2.0',
         description: 'Music Side Project Studio - RSS feed editor for creating Podcasting 2.0 music albums and publisher catalogs with V4V support.',
         url: 'https://musicsideproject.com',
+        llmsTxt: 'https://musicsideproject.com/llms.txt',
         github: 'https://github.com/ChadFarrow/MSP-2.0',
         icon: '🎚️',
         image: '/logos/msp.png',
@@ -51,7 +55,8 @@ export const projectSections: ProjectSection[] = [
       {
         name: 'BoostMeBitch',
         description: 'Podcast boost station for Podcasting 2.0 shows. Search, listen, and boost over Lightning with Nostr sign-in, value splits, and boost notes.',
-        url: 'https://boostmebitch.com',
+        url: 'https://www.boostmebitch.com',
+        llmsTxt: 'https://www.boostmebitch.com/llms.txt',
         github: 'https://github.com/ChadFarrow/boostmebitch',
         zapstore: 'https://zapstore.dev/apps/com.boostmebuddy',
         icon: '🎙️',
@@ -76,7 +81,6 @@ export const projectSections: ProjectSection[] = [
         name: 'Helipad-to-Nostr',
         description: 'Webhook receiver connecting Helipad payments to Nostr. Auto-posts boosts with daily/weekly summaries and music show support.',
         url: 'https://primal.net/p/npub17w7592g67helr3qv53ddyf55vj4hnxttxtd8368d92u3zyds3ejs0x40jx',
-        github: 'https://github.com/ChadFarrow/Helipad-to-Nostr-BoostBot',
         icon: '🚁',
         image: '/logos/helipad.jpg',
         badge: 'bridge',
