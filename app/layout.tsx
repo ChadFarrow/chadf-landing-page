@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { JetBrains_Mono, Outfit } from 'next/font/google';
 import './globals.css';
+import { siteDescription } from '@/data/site';
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
@@ -16,8 +17,7 @@ const outfit = Outfit({
 
 export const metadata: Metadata = {
   title: 'ChadF // V4V × Nostr × PC2.0',
-  description:
-    'Building Value4Value apps, Nostr bots, and Podcasting 2.0 tools. Lightning-powered music platforms and open-source projects.',
+  description: siteDescription,
   keywords: [
     'Value4Value',
     'V4V',

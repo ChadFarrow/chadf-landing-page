@@ -14,6 +14,7 @@ each PR. One branch's preview: add `"<branch>": true` on that branch only. Undo:
 npm run dev      # dev server on :3000
 npm run build    # production build — runs the TypeScript check and prerenders
 npm run lint     # eslint (see caveat below)
+npm run check:llms  # after a build: every link in /llms.txt answers 200, no redirect
 ```
 
 There is no test suite. `npm run build` is the real verification: it type-checks and
@@ -48,6 +49,20 @@ written as `{'//'}` — a bare `//` in JSX trips `react/jsx-no-comment-textnodes
 
 `app/globals.css` (~530 lines) holds every style, including a small token palette at the top
 (`--lightning`, `--nostr`, `--podcast` plus matching `--glow-*`).
+
+## /llms.txt
+
+`app/llms.txt/route.ts` is the guide for AI assistants (llmstxt.org format). The build
+prerenders it from `data/` (`site.ts`, `projects.ts`, `podcasts.ts`), so a data edit updates it.
+It leaves out the `bot` and `bridge` cards (their text says "real-time"; the bots may not run)
+and the pod.link URLs (pod.link refuses automated fetches).
+
+- **A change to a public page, a link form or the site's purpose updates the route in the same
+  PR.** Run `npm run build && npm run check:llms`.
+- An app's or show's own llms.txt goes in its `llmsTxt` field. Set it only when the URL answers
+  200. PC 2.0 Wiki has none yet (404 on 2026-12-17): add its `llmsTxt` when it does.
+- No private repo URL, email address or admin route in the file. A private repo's `github`
+  link answers 404 to the public: leave it out of `data/` too.
 
 ## Podcast entries
 

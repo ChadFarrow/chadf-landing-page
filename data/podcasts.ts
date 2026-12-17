@@ -4,6 +4,8 @@ export interface PodcastAppearance {
   url: string;
   /** Episode publish date (ISO), taken from the show's feed. Orders guest appearances. */
   date?: string;
+  /** The show site's guide for AI assistants. Set it only when the URL answers 200. /llms.txt links it. */
+  llmsTxt?: string;
 }
 
 export const coHostShows: PodcastAppearance[] = [
@@ -11,6 +13,7 @@ export const coHostShows: PodcastAppearance[] = [
     showName: 'Chad and Reeds Podcast',
     episode: 'Co-Host',
     url: 'https://candr.space',
+    llmsTxt: 'https://candr.space/llms.txt',
   },
   {
     showName: 'Into The Doerfel-Verse',
